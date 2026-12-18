@@ -1,24 +1,41 @@
+export type ChilliForm = 'whole' | 'stemless' | 'powder' | 'crushed' | 'flakes' | 'seeds';
+
+export interface FormSpec {
+  label: string;
+  moisture: string;
+  meshOrSize: string;
+  packing: string;
+  fcl20: string;
+  fcl40: string;
+  leadTime: string;
+}
+
 export interface ChilliProduct {
   id: string;
   name: string;
   slug: string;
   images: {
-    solo: string; // Individual dried pod / retail package photo
-    bulk: string; // Warehouse sacks / export container photo
+    solo: string;
+    bulk: string;
   };
   videos: string[];
   origin: string;
   heat: 'Mild' | 'Medium' | 'High' | 'Very High' | 'Extremely High';
-  shu: string; // Scoville Heat Units
-  asta: string; // ASTA Color Value
+  shu: string;
+  asta: string;
   moisture: string;
   packing: string[];
   price: string;
+  defaultSpotUsdMt: number;
+  cropStatus: string;
   description: string;
+  advantages: string[];
+  availableForms: ChilliForm[];
+  formSpecs: Partial<Record<ChilliForm, FormSpec>>;
   moq: string;
   containerCapacity: {
-    fcl20: string; // 20ft container capacity in metric tons
-    fcl40: string; // 40ft container capacity in metric tons
+    fcl20: string;
+    fcl40: string;
   };
   leadTime: string;
   harvestSeason: string;
@@ -29,9 +46,9 @@ export interface ChilliProduct {
   organic: boolean;
   machineCleaned: boolean;
   beginnerGuides: {
-    heatNotice: string;   // Plain English explanation of spiciness
-    colorNotice: string;  // Plain English explanation of color value
-    moqNotice: string;    // Plain English explanation of MOQ requirement
+    heatNotice: string;
+    colorNotice: string;
+    moqNotice: string;
   };
   seo: {
     title: string;
@@ -42,518 +59,1184 @@ export interface ChilliProduct {
 
 export const chillies: ChilliProduct[] = [
   {
-    id: "teja-s17",
-    name: "Teja S17",
-    slug: "teja-s17",
+    id: 'teja-s17',
+    name: 'Teja S17',
+    slug: 'teja-s17',
     images: {
-      solo: "/images/products/teja-s17-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/teja-s17-solo.jpg',
+      bulk: '/images/products/drying-guntur-yard.jpg',
     },
     videos: [],
-    origin: "Guntur, Andhra Pradesh",
-    heat: "Extremely High",
-    shu: "75,000 - 110,000",
-    asta: "50 - 70",
-    moisture: "< 12%",
-    packing: ["10kg PP Bag", "20kg Jute Bag", "25kg Gunny Bag"],
-    price: "Price on Request",
-    description: "Teja S17 is one of the most popular and hottest varieties of red chillies exported globally from India. Highly demanded for its sharp heat, fiery aroma, and rich capsaicin content, it is widely used in making spice blends, chilli powders, and hot sauces.",
-    moq: "10 Metric Tons",
-    containerCapacity: {
-      fcl20: "14 MT",
-      fcl40: "24 MT"
+    origin: 'Guntur, Andhra Pradesh',
+    heat: 'Extremely High',
+    shu: '75,000 - 110,000',
+    asta: '50 - 70',
+    moisture: '< 12%',
+    packing: ['10kg PP Bag', '20kg Jute Bag', '25kg Gunny Bag', '50kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3850,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Teja S17 is India’s highest-demand fiery export red chilli variety. Prized globally for its sharp pungency, rich capsaicin yield, and thin glossy skin, it powers commercial hot sauces, oleoresin extraction, and spicy seasoning blends.',
+    advantages: [
+      'High capsaicin punch cuts formulation dosage cost by up to 30% for hot-sauce and oleoresin extractors.',
+      'Thin bright-red skin with high seed-to-pulp ratio delivers intense sharp heat and extended shelf life.',
+      'Buhler Sortex optically cleaned (99%+ purity) and HTST steam-sterilized for strict EU/US import compliance.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes', 'seeds'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Pods (With/Without Stalk)',
+        moisture: '< 12.0%',
+        meshOrSize: '5 to 7 cm glossy pod',
+        packing: '10kg PP / 20kg Jute / 25kg Gunny',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '10 - 15 Days',
+      },
+      stemless: {
+        label: 'Stemless Whole Pods',
+        moisture: '< 11.5%',
+        meshOrSize: 'Destemmed < 1% stalk residue',
+        packing: '20kg Jute / 25kg PP Bag',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 16 Days',
+      },
+      powder: {
+        label: 'Chilled-Milled Chilli Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 80 Mesh (Custom)',
+        packing: '20kg Kraft Paper / 25kg HDPE Lined',
+        fcl20: '19 MT',
+        fcl40: '27 MT',
+        leadTime: '12 - 18 Days',
+      },
+      crushed: {
+        label: 'Coarsely Crushed Chilli',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm uniform cut',
+        packing: '20kg Vacuum / 25kg PP Bag',
+        fcl20: '17 MT',
+        fcl40: '25 MT',
+        leadTime: '12 - 16 Days',
+      },
+      flakes: {
+        label: 'Foodservice Chilli Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm controlled seed ratio',
+        packing: '10kg Carton / 20kg Poly-Lined Bag',
+        fcl20: '16 MT',
+        fcl40: '25 MT',
+        leadTime: '12 - 16 Days',
+      },
+      seeds: {
+        label: 'Extracted Red Chilli Seeds',
+        moisture: '< 9.5%',
+        meshOrSize: '99% Clean Sieved Seeds',
+        packing: '25kg / 50kg PP Woven Sacks',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '10 - 14 Days',
+      },
     },
-    leadTime: "10 - 15 Days",
-    harvestSeason: "January to April",
+    moq: '10 Metric Tons',
+    containerCapacity: { fcl20: '14 MT', fcl40: '24 MT' },
+    leadTime: '10 - 15 Days',
+    harvestSeason: 'January to April',
     specifications: {
-      "Skin": "Thin & Wrinkled",
-      "Stalk": "With or Without Stalk",
-      "Purity": "99% Admixture Free",
-      "Capsaicin Content": "0.5% - 0.7%"
+      Skin: 'Thin & Glossy',
+      Stalk: 'With or Without Stalk',
+      Purity: '99% Admixture Free',
+      'Capsaicin Content': '0.5% - 0.7%',
     },
-    applications: ["Hot Sauces", "Chilli Powder", "Oleoresin Extraction", "Curry Pastes"],
+    applications: ['Hot Sauces', 'Chilli Powder', 'Oleoresin Extraction', 'Curry Pastes'],
     availability: true,
     featured: true,
     organic: false,
     machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Fiery Hot (75k-110k SHU) — Ideal if you want maximum spice kick for hot sauces or fiery curry powders.",
-      colorNotice: "Moderate Red Color (50-70 ASTA) — Provides natural spice color without excessive staining.",
-      moqNotice: "10 Metric Tons = ~1 Small Freight Container load. Perfect for commercial spice processors."
+      heatNotice: 'Fiery Hot (75k-110k SHU) — Ideal when maximum spice kick is needed for hot sauces or fiery curry powders.',
+      colorNotice: 'Moderate Red Color (50-70 ASTA) — Natural spice hue without excessive staining.',
+      moqNotice: '10 Metric Tons (~1 standard commercial order) — ideal for spice processors and sauce makers.',
     },
     seo: {
-      title: "Premium Teja S17 Red Chillies Exporter | ABHI GLOBAL EXPORTS",
-      description: "Buy bulk Teja S17 red chillies direct from Guntur farms. High capsaicin, fiery heat, and export-grade quality. Get instant wholesale quote.",
-      keywords: ["teja s17 chilli", "guntur red chilli", "high heat chilli export", "wholesale indian chillies"]
-    }
+      title: 'Teja S17 Red Chilli Exporter India | High Heat 75k-110k SHU',
+      description:
+        'Source export-grade Teja S17 dried red chillies direct from Telangana & Guntur. 75k-110k SHU, 99% pure, non-ETO steam sterilized. Request bulk FOB/CIF quotes.',
+      keywords: ['teja s17 chilli', 'guntur red chilli', 'high heat chilli export', 'wholesale indian chillies'],
+    },
   },
   {
-    id: "byadgi",
-    name: "Byadgi",
-    slug: "byadgi",
+    id: 'byadgi',
+    name: 'Byadgi',
+    slug: 'byadgi',
     images: {
-      solo: "/images/products/byadgi-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/byadgi-solo.jpg',
+      bulk: '/images/products/guntur-chilli-market.jpg',
     },
     videos: [],
-    origin: "Byadgi, Karnataka",
-    heat: "Mild",
-    shu: "12,000 - 15,000",
-    asta: "150 - 200",
-    moisture: "< 12%",
-    packing: ["15kg PP Bag", "25kg Jute Bag"],
-    price: "Price on Request",
-    description: "Famous for its deep red color, wrinkled texture, and low pungency, Byadgi chillies are a must-have for culinary preparations where color is preferred over high heat. It is a key ingredient in many traditional South Indian spice mixes and coloring applications.",
-    moq: "8 Metric Tons",
-    containerCapacity: {
-      fcl20: "12 MT",
-      fcl40: "22 MT"
+    origin: 'Byadgi, Karnataka',
+    heat: 'Mild',
+    shu: '12,000 - 15,000',
+    asta: '150 - 200',
+    moisture: '< 12%',
+    packing: ['15kg PP Bag', '20kg Vacuum Pack', '25kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 4450,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Famous worldwide for its deep crimson color, deeply wrinkled skin, and gentle warmth, Byadgi is the gold standard for natural food coloring, oleoresin extraction, and rich seasoning blends where intense red tone matters most.',
+    advantages: [
+      'Deep natural crimson color (up to 200 ASTA) with minimal pungency—the #1 natural food coloring substitute replacing synthetic dyes in EU/US sauces, meat seasonings, and cosmetics.',
+      'High oleoresin and natural capsanthin yield lowers extraction cost per kilogram.',
+      'Cold-stored at 5°C–10°C from harvest to prevent fading and keep ASTA pigment stable across sea transit.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Wrinkled Pods',
+        moisture: '< 12.0%',
+        meshOrSize: '10 to 14 cm wrinkled pod',
+        packing: '15kg PP / 25kg Jute Bag',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '12 - 18 Days',
+      },
+      stemless: {
+        label: 'Stemless Byadgi (Kaddi/Dabbi)',
+        moisture: '< 11.5%',
+        meshOrSize: 'Destemmed < 1% stalk',
+        packing: '20kg Vacuum / 25kg Jute',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '14 - 18 Days',
+      },
+      powder: {
+        label: 'High-ASTA Crimson Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '60 - 80 Mesh Cryo-Milled',
+        packing: '20kg Kraft Paper / 25kg HDPE',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '14 - 20 Days',
+      },
+      crushed: {
+        label: 'Crushed Color Chillies',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm flakes',
+        packing: '20kg Poly-Lined Sacks',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '14 - 18 Days',
+      },
+      flakes: {
+        label: 'Deep Red Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm low-seed cut',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '15 MT',
+        fcl40: '23 MT',
+        leadTime: '14 - 18 Days',
+      },
     },
-    leadTime: "12 - 18 Days",
-    harvestSeason: "January to May",
+    moq: '8 Metric Tons',
+    containerCapacity: { fcl20: '12 MT', fcl40: '22 MT' },
+    leadTime: '12 - 18 Days',
+    harvestSeason: 'January to May',
     specifications: {
-      "Skin": "Highly Wrinkled",
-      "Color Value": "150 - 200 ASTA",
-      "Broken Chillies": "Max 4%",
-      "Yellow Damage": "Max 2%"
+      Skin: 'Highly Wrinkled',
+      'Color Value': '150 - 200 ASTA',
+      'Broken Chillies': 'Max 4%',
+      'Yellow Damage': 'Max 2%',
     },
-    applications: ["Food Coloring", "Mild Curry Powders", "Spice Mixes", "Sambar & Rasam Powders"],
-    availability: true,
-    featured: true,
-    organic: true,
-    machineCleaned: true,
-    beginnerGuides: {
-      heatNotice: "Very Mild Heat (12k-15k SHU) — Gentle background warmth, suitable for non-spicy recipes.",
-      colorNotice: "Intense Deep Red (150-200 ASTA) — Imparts rich, appetizing crimson red color naturally.",
-      moqNotice: "8 Metric Tons minimum order weight."
-    },
-    seo: {
-      title: "Deep Red Byadgi Chillies Bulk Supplier | ABHI GLOBAL EXPORTS",
-      description: "Source premium Byadgi red chillies with high ASTA color value and mild heat. Farm-direct sourcing, steam sterilized, bulk export worldwide.",
-      keywords: ["byadgi chilli", "high asta red chilli", "wrinkled red chilli", "indian mild chilli"]
-    }
-  },
-  {
-    id: "sannam-s4",
-    name: "Sannam S4",
-    slug: "sannam-s4",
-    images: {
-      solo: "/images/products/sannam-s4-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
-    },
-    videos: [],
-    origin: "Guntur & Warangal",
-    heat: "Medium",
-    shu: "35,000 - 45,000",
-    asta: "70 - 90",
-    moisture: "< 11.5%",
-    packing: ["20kg Jute Bag", "25kg PP Bag"],
-    price: "Price on Request",
-    description: "Sannam S4 (also known as 334) is the most widely cultivated and exported red chilli variety from Guntur. It possesses a moderate pungency and pleasant aroma, making it globally versatile for domestic kitchens and industrial food production alike.",
-    moq: "12 Metric Tons",
-    containerCapacity: {
-      fcl20: "14 MT",
-      fcl40: "24 MT"
-    },
-    leadTime: "10 - 15 Days",
-    harvestSeason: "December to April",
-    specifications: {
-      "Skin": "Medium Thick",
-      "Stalk": "With Stalk",
-      "Length": "6 to 9 cm",
-      "Admixture": "Max 1%"
-    },
-    applications: ["General Cooking", "Chilli Flakes", "Curry Powder Blends", "Pickling"],
-    availability: true,
-    featured: true,
-    organic: false,
-    machineCleaned: true,
-    beginnerGuides: {
-      heatNotice: "Balanced Medium Heat (35k-45k SHU) — The global benchmark for everyday spice blends.",
-      colorNotice: "Standard Red (70-90 ASTA) — Good natural red shade for cooking and chilli flakes.",
-      moqNotice: "12 Metric Tons minimum shipment."
-    },
-    seo: {
-      title: "Guntur Sannam S4 Red Chilli Wholesale | ABHI GLOBAL EXPORTS",
-      description: "Buy premium Sannam S4 (334) red chillies. Medium heat and rich red color, cleaned and graded. Standard packaging and fast shipping.",
-      keywords: ["sannam s4 chilli", "334 red chilli", "guntur sannam wholesale", "medium heat indian chilli"]
-    }
-  },
-  {
-    id: "341",
-    name: "341 Red Chilli",
-    slug: "chilli-341",
-    images: {
-      solo: "/images/products/sannam-s4-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
-    },
-    videos: [],
-    origin: "Andhra Pradesh",
-    heat: "High",
-    shu: "50,000 - 65,000",
-    asta: "90 - 110",
-    moisture: "< 12%",
-    packing: ["20kg Jute Bag", "25kg PP Bag"],
-    price: "Price on Request",
-    description: "Chilli 341 is a premium variety that offers a beautiful bright red color coupled with high heat levels. It is highly favored by food manufacturers seeking an optimal balance of strong spice profile and vibrant red presentation.",
-    moq: "10 Metric Tons",
-    containerCapacity: {
-      fcl20: "13 MT",
-      fcl40: "24 MT"
-    },
-    leadTime: "10 - 15 Days",
-    harvestSeason: "February to May",
-    specifications: {
-      "Color": "Vibrant Red",
-      "Length": "8 to 11 cm",
-      "Purity": "99.5%",
-      "Stalk": "Available with/without"
-    },
-    applications: ["Vibrant Chilli Powder", "Fast Food Seasonings", "Spicy Snacks", "Indian Gravies"],
-    availability: true,
-    featured: false,
-    organic: false,
-    machineCleaned: true,
-    beginnerGuides: {
-      heatNotice: "Strong High Heat (50k-65k SHU) — Delivers a fast, punchy spice level.",
-      colorNotice: "Vibrant Bright Red (90-110 ASTA) — Beautiful bright red finish in ground powders.",
-      moqNotice: "10 Metric Tons minimum order weight."
-    },
-    seo: {
-      title: "Bulk 341 Red Chilli Exporter India | ABHI GLOBAL EXPORTS",
-      description: "Import high-grade 341 red chillies from India. Deep color, hot spice profile, steam sterilized. Request price quote for wholesale orders.",
-      keywords: ["341 red chilli", "indian 341 chilli", "bright red spicy chilli", "spices wholesale india"]
-    }
-  },
-  {
-    id: "334",
-    name: "334 Chilli",
-    slug: "chilli-334",
-    images: {
-      solo: "/images/products/sannam-s4-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
-    },
-    videos: [],
-    origin: "Andhra Pradesh & Telangana",
-    heat: "Medium",
-    shu: "30,000 - 40,000",
-    asta: "70 - 85",
-    moisture: "< 12%",
-    packing: ["20kg Jute Bag", "25kg PP Bag"],
-    price: "Price on Request",
-    description: "The 334 variety is closely aligned with the Sannam S4, featuring a medium heat rating, high seed content, and rich pungency. It is primarily exported to Asian and Middle Eastern countries for hot curry base preparations.",
-    moq: "10 Metric Tons",
-    containerCapacity: {
-      fcl20: "14 MT",
-      fcl40: "24 MT"
-    },
-    leadTime: "12 - 15 Days",
-    harvestSeason: "January to April",
-    specifications: {
-      "Skin": "Medium Wrinkled",
-      "Broken": "Max 3%",
-      "Moisture": "11% - 12%",
-      "Stalk": "With stalk"
-    },
-    applications: ["Spicy Asian Dishes", "Sauces", "Chilli Flakes", "Bulk Grinding"],
-    availability: true,
-    featured: false,
-    organic: false,
-    machineCleaned: false,
-    beginnerGuides: {
-      heatNotice: "Medium Spicy (30k-40k SHU) — Traditional Asian curry base level.",
-      colorNotice: "Standard Orange-Red (70-85 ASTA) — Suitable for bulk commercial grinding.",
-      moqNotice: "10 Metric Tons minimum order weight."
-    },
-    seo: {
-      title: "334 Red Chillies Exporter & Supplier | ABHI GLOBAL EXPORTS",
-      description: "Source bulk 334 red chillies. Medium hot pungency, rich seed ratio, clean sorting, and premium packaging options. Worldwide delivery.",
-      keywords: ["334 chilli", "wholesale 334 red chilli", "indian hot pepper", "chilli exporters Guntur"]
-    }
-  },
-  {
-    id: "guntur",
-    name: "Guntur Sannam",
-    slug: "guntur-sannam",
-    images: {
-      solo: "/images/products/guntur-sannam-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
-    },
-    videos: [],
-    origin: "Guntur district, Andhra Pradesh",
-    heat: "High",
-    shu: "40,000 - 55,000",
-    asta: "80 - 100",
-    moisture: "< 12%",
-    packing: ["15kg PP Bag", "20kg Jute Bag", "25kg Jute Bag"],
-    price: "Price on Request",
-    description: "Hailing from the chilli capital of India, Guntur Sannam chillies are renowned for their signature deep red color and stinging pungency. Guntur is the benchmark for chilli quality globally, and these chillies are the cornerstone of traditional fiery Indian cuisine.",
-    moq: "10 Metric Tons",
-    containerCapacity: {
-      fcl20: "14 MT",
-      fcl40: "24 MT"
-    },
-    leadTime: "10 - 14 Days",
-    harvestSeason: "December to April",
-    specifications: {
-      "Pungency": "High",
-      "Color Value": "80 - 100 ASTA",
-      "Stalk": "With or Without Stalk",
-      "Cleaning": "Machine Cleaned & Hand Picked (MC/HP)"
-    },
-    applications: ["Hot Chili Powders", "Masala Blends", "Meat Marinades", "Sriracha Base"],
-    availability: true,
-    featured: true,
-    organic: false,
-    machineCleaned: true,
-    beginnerGuides: {
-      heatNotice: "Strong Pungency (40k-55k SHU) — Authentic Guntur spice profile.",
-      colorNotice: "Rich Dark Red (80-100 ASTA) — Vibrant color value.",
-      moqNotice: "10 Metric Tons minimum order weight."
-    },
-    seo: {
-      title: "Authentic Guntur Sannam Red Chilli | ABHI GLOBAL EXPORTS",
-      description: "Exporting premium Guntur Sannam red chillies globally. Direct from Guntur market, quality tested, sanitized, high heat, vibrant color.",
-      keywords: ["guntur sannam", "guntur chilli export", "spicy indian red chilli", "wholesale spices Guntur"]
-    }
-  },
-  {
-    id: "kashmiri",
-    name: "Kashmiri Chilli",
-    slug: "kashmiri-chilli",
-    images: {
-      solo: "/images/products/kashmiri-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
-    },
-    videos: [],
-    origin: "Kashmir / Northern India Sourced",
-    heat: "Mild",
-    shu: "1,500 - 2,500",
-    asta: "160 - 240",
-    moisture: "< 11%",
-    packing: ["10kg Carton", "20kg PP Bag"],
-    price: "Price on Request",
-    description: "The Kashmiri Chilli is highly prized for its exceptional crimson red color and extremely mild heat. It is a staple in premium culinary dishes worldwide where a beautiful, appetizing red color is desired without making the dish overly spicy.",
-    moq: "5 Metric Tons",
-    containerCapacity: {
-      fcl20: "10 MT",
-      fcl40: "20 MT"
-    },
-    leadTime: "15 - 20 Days",
-    harvestSeason: "September to December",
-    specifications: {
-      "Color Value": "160 - 240 ASTA (Very High)",
-      "Pungency": "Very Low",
-      "Stalk": "Stemless / Stalkless preferred",
-      "Grade": "A-Grade Premium"
-    },
-    applications: ["Tandoori Dishes", "Butter Chicken", "Premium Color Powders", "Garnish Oils"],
+    applications: ['Natural Food Coloring', 'Oleoresin Extraction', 'Mild Curry Powders', 'Meat Seasonings'],
     availability: true,
     featured: true,
     organic: true,
     machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Extremely Mild (1.5k-2.5k SHU) — Almost no heat, focus is purely on color and mild sweet aroma.",
-      colorNotice: "Ultra Deep Crimson (160-240 ASTA) — Top tier color rating worldwide.",
-      moqNotice: "5 Metric Tons lower minimum order limit."
+      heatNotice: 'Very Mild Heat (12k-15k SHU) — Gentle background warmth suitable for mild global recipes.',
+      colorNotice: 'Intense Deep Red (150-200 ASTA) — Imparts rich, appetizing crimson red color naturally.',
+      moqNotice: '8 Metric Tons minimum order weight.',
     },
     seo: {
-      title: "Premium Kashmiri Red Chilli Supplier | ABHI GLOBAL EXPORTS",
-      description: "Buy bulk Kashmiri red chillies. Low heat, extreme ASTA red color, pesticide-free. Ideal for premium spice branding and restaurants.",
-      keywords: ["kashmiri chilli wholesale", "mild red chilli", "natural food coloring", "kashmiri chilli exporter"]
-    }
+      title: 'Byadgi Red Chilli Bulk Exporter | 150-200 ASTA Deep Red',
+      description:
+        'Bulk Byadgi dried chillies & high-ASTA powder for food coloring and oleoresin extraction. Organic sourced, cold-stored, HTST steam sterilized.',
+      keywords: ['byadgi chilli', 'high asta red chilli', 'wrinkled red chilli', 'natural food color chilli'],
+    },
   },
   {
-    id: "mundu",
-    name: "Mundu Chilli",
-    slug: "mundu-chilli",
+    id: 'sannam-s4',
+    name: 'Sannam S4',
+    slug: 'sannam-s4',
     images: {
-      solo: "/images/products/byadgi-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/sannam-s4-solo.jpg',
+      bulk: '/images/products/bulk-warehouse.jpg',
     },
     videos: [],
-    origin: "Ramnad, Tamil Nadu",
-    heat: "Mild",
-    shu: "10,000 - 15,000",
-    asta: "60 - 80",
-    moisture: "< 12%",
-    packing: ["15kg PP Bag", "25kg Jute Bag"],
-    price: "Price on Request",
-    description: "Mundu (also known as Ramnad Round) is a unique, sphere-shaped chilli grown in Tamil Nadu. It has a shiny, thick skin and a very distinct fruity, smoky flavor profile with a mild heat. It is widely used in South Indian and Sri Lankan cuisines.",
-    moq: "8 Metric Tons",
-    containerCapacity: {
-      fcl20: "11 MT",
-      fcl40: "21 MT"
+    origin: 'Guntur & Warangal',
+    heat: 'Medium',
+    shu: '35,000 - 45,000',
+    asta: '70 - 90',
+    moisture: '< 11.5%',
+    packing: ['20kg Jute Bag', '25kg PP Bag', '50kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3250,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Sannam S4 (commercial grade 334 family) is India’s flagship all-purpose export chilli from Guntur and Warangal. Offering medium-strong pungency and steady red color, it is a staple for commercial chilli powder mills and flake processors.',
+    advantages: [
+      'India’s most reliable all-purpose commercial workhorse; balanced heat + red hue, thick skin for clean milling, high year-round availability, and top price-to-performance ratio for global spice blenders.',
+      'Sturdy medium-thick pericarp minimizes crushing loss during long-distance ocean container transit.',
+      'Consistent 35k–45k SHU rating simplifies multi-container standardization for retail spice brands.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes', 'seeds'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Dried Sannam S4',
+        moisture: '< 11.5%',
+        meshOrSize: '6 to 9 cm pod',
+        packing: '20kg Jute / 25kg PP Bag',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '10 - 15 Days',
+      },
+      stemless: {
+        label: 'Destemmed Sannam S4',
+        moisture: '< 11.0%',
+        meshOrSize: 'Clean cut stemless',
+        packing: '20kg Jute / 25kg PP',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      powder: {
+        label: 'Standard Commercial Chilli Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 60 Mesh',
+        packing: '25kg Multi-Wall Paper / HDPE',
+        fcl20: '19 MT',
+        fcl40: '27 MT',
+        leadTime: '12 - 16 Days',
+      },
+      crushed: {
+        label: 'Crushed Sannam S4',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm crush',
+        packing: '20kg / 25kg PP Bag',
+        fcl20: '17 MT',
+        fcl40: '25 MT',
+        leadTime: '12 - 15 Days',
+      },
+      flakes: {
+        label: 'Pizza & Retail Chilli Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm flakes',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      seeds: {
+        label: 'Sannam Chilli Seeds',
+        moisture: '< 9.5%',
+        meshOrSize: '99% Clean',
+        packing: '25kg / 50kg PP Bag',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '10 - 14 Days',
+      },
     },
-    leadTime: "12 - 18 Days",
-    harvestSeason: "March to June",
+    moq: '12 Metric Tons',
+    containerCapacity: { fcl20: '14 MT', fcl40: '24 MT' },
+    leadTime: '10 - 15 Days',
+    harvestSeason: 'December to April',
     specifications: {
-      "Shape": "Spherical / Round",
-      "Flavor": "Smoky & Fruity",
-      "Skin": "Thick & Shiny",
-      "Stalk": "Short Stalk"
+      Skin: 'Medium Thick',
+      Stalk: 'With or Without Stalk',
+      Length: '6 to 9 cm',
+      Admixture: 'Max 1%',
     },
-    applications: ["South Indian Curries", "Sambhar Powder", "Whole Roast Chilli Seasoning", "Chutneys"],
+    applications: ['Commercial Chilli Powder', 'Chilli Flakes', 'Curry Powder Blends', 'Pickling'],
+    availability: true,
+    featured: true,
+    organic: false,
+    machineCleaned: true,
+    beginnerGuides: {
+      heatNotice: 'Balanced Medium Heat (35k-45k SHU) — The global benchmark for everyday spice blends.',
+      colorNotice: 'Standard Red (70-90 ASTA) — Clean natural red shade for cooking and chilli flakes.',
+      moqNotice: '12 Metric Tons minimum shipment.',
+    },
+    seo: {
+      title: 'Guntur Sannam S4 Red Chilli Wholesale | ABHI GLOBAL EXPORTS',
+      description:
+        'Export-quality Sannam S4 dried red chillies from Guntur & Warangal. 35k-45k SHU, 70-90 ASTA, machine cleaned and Sortex graded.',
+      keywords: ['sannam s4 chilli', '334 red chilli', 'guntur sannam wholesale', 'medium heat indian chilli'],
+    },
+  },
+  {
+    id: '341',
+    name: '341 Red Chilli',
+    slug: 'chilli-341',
+    images: {
+      solo: '/images/products/chilli-341-solo.jpg',
+      bulk: '/images/products/drying-guntur-yard.jpg',
+    },
+    videos: [],
+    origin: 'Andhra Pradesh',
+    heat: 'High',
+    shu: '50,000 - 65,000',
+    asta: '90 - 110',
+    moisture: '< 12%',
+    packing: ['20kg Jute Bag', '25kg PP Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3550,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Chilli 341 delivers a sought-after dual advantage: strong 50k–65k SHU heat paired with vivid 90–110 ASTA red color. Favored by sauce processors and snack manufacturers seeking bold color and punch in one single variety.',
+    advantages: [
+      'High-luster smooth pods combining strong heat with vivid 100+ ASTA redness—eliminates blending two separate chillies for spicy marinades and Asian stir-fry pastes.',
+      'Excellent milling gloss produces bright crimson chilli powder without artificial dyes.',
+      'Long 8–11 cm pod geometry streamlines destemming and sorting efficiency.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Bright 341 Pods',
+        moisture: '< 12.0%',
+        meshOrSize: '8 to 11 cm glossy pod',
+        packing: '20kg Jute / 25kg PP Bag',
+        fcl20: '13 MT',
+        fcl40: '24 MT',
+        leadTime: '10 - 15 Days',
+      },
+      stemless: {
+        label: 'Stemless 341 Pods',
+        moisture: '< 11.5%',
+        meshOrSize: 'Destemmed < 1% stalk',
+        packing: '20kg Vacuum / 25kg PP',
+        fcl20: '13 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 16 Days',
+      },
+      powder: {
+        label: 'Vibrant High-Heat 341 Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 80 Mesh',
+        packing: '20kg Kraft / 25kg HDPE',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '12 - 16 Days',
+      },
+      crushed: {
+        label: 'Crushed 341 Chilli',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm',
+        packing: '20kg / 25kg PP',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 16 Days',
+      },
+      flakes: {
+        label: 'Bright Red Spicy Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '15 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 16 Days',
+      },
+    },
+    moq: '10 Metric Tons',
+    containerCapacity: { fcl20: '13 MT', fcl40: '24 MT' },
+    leadTime: '10 - 15 Days',
+    harvestSeason: 'February to May',
+    specifications: {
+      Color: 'Vibrant Red',
+      Length: '8 to 11 cm',
+      Purity: '99.5%',
+      Stalk: 'Available with/without',
+    },
+    applications: ['Vibrant Chilli Powder', 'Fast Food Seasonings', 'Asian Stir-Fry Pastes', 'Spicy Snacks'],
     availability: true,
     featured: false,
     organic: false,
     machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Mild Smoky Spice (10k-15k SHU) — Round sphere shaped pod with a fruity flavor.",
-      colorNotice: "Shiny Cherry Red (60-80 ASTA).",
-      moqNotice: "8 Metric Tons minimum order."
+      heatNotice: 'Strong High Heat (50k-65k SHU) — Fast, punchy spice profile.',
+      colorNotice: 'Vibrant Bright Red (90-110 ASTA) — Eye-catching red presentation in sauces & snacks.',
+      moqNotice: '10 Metric Tons minimum order weight.',
     },
     seo: {
-      title: "Round Mundu (Ramnad) Chilli Export | ABHI GLOBAL EXPORTS",
-      description: "Import authentic round Mundu chillies from Ramnad, India. Fruity-smoky flavor, mild heat, spherical shape, premium dried quality.",
-      keywords: ["mundu chilli", "ramnad round chilli", "round red chilli", "smoky flavour chilli"]
-    }
+      title: '341 Red Chilli Exporter India | High Color & Heat',
+      description:
+        'Bulk 341 red chillies from Andhra Pradesh. 50k-65k SHU heat + 90-110 ASTA color, steam sterilized and Sortex sorted.',
+      keywords: ['341 red chilli', 'indian 341 chilli', 'bright red spicy chilli', 'spices wholesale india'],
+    },
   },
   {
-    id: "tomato-chilli",
-    name: "Tomato Chilli (Warangal)",
-    slug: "tomato-chilli",
+    id: '334',
+    name: '334 Chilli',
+    slug: 'chilli-334',
     images: {
-      solo: "/images/products/byadgi-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/chilli-334-solo.jpg',
+      bulk: '/images/products/bulk-warehouse.jpg',
     },
     videos: [],
-    origin: "Warangal, Telangana",
-    heat: "Mild",
-    shu: "15,000 - 22,000",
-    asta: "120 - 150",
-    moisture: "< 12%",
-    packing: ["20kg Jute Bag", "25kg PP Bag"],
-    price: "Price on Request",
-    description: "Tomato Chilli is short, plump, and round, resembling a small tomato. It has an excellent deep red color value and a sweet, mildly spicy flesh. It is heavily utilized for mild paprika grinding and decorative culinary presentations.",
-    moq: "10 Metric Tons",
-    containerCapacity: {
-      fcl20: "12 MT",
-      fcl40: "22 MT"
+    origin: 'Andhra Pradesh & Telangana',
+    heat: 'Medium',
+    shu: '30,000 - 40,000',
+    asta: '70 - 85',
+    moisture: '< 12%',
+    packing: ['20kg Jute Bag', '25kg PP Bag', '50kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3150,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'The 334 variety is a classic Telangana and Andhra export grade featuring balanced medium heat, generous seed content, and reliable drying consistency across bulk Asia and Middle East trade routes.',
+    advantages: [
+      'Consistent medium-hot pungency, uniform pod length, and low moisture retention—ideal for automated high-speed destemming, crushed flakes, and bulk retail spice packing.',
+      'Competitive bulk spot pricing makes 334 the preferred choice for large-volume spice repackers across Malaysia, Sri Lanka, Bangladesh, and the UAE.',
+      'High seed ratio adds crisp visual contrast in crushed pizza flakes and table chilli seasonings.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes', 'seeds'],
+    formSpecs: {
+      whole: {
+        label: 'Whole 334 Export Pods',
+        moisture: '< 12.0%',
+        meshOrSize: '6 to 8.5 cm uniform pod',
+        packing: '20kg / 25kg / 50kg Jute or PP',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '10 - 15 Days',
+      },
+      stemless: {
+        label: 'Stemless 334 Pods',
+        moisture: '< 11.5%',
+        meshOrSize: 'High-speed destemmed',
+        packing: '20kg Jute / 25kg PP',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      powder: {
+        label: '334 Grinding Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 60 Mesh',
+        packing: '25kg / 50kg PP or Paper',
+        fcl20: '19 MT',
+        fcl40: '27 MT',
+        leadTime: '12 - 16 Days',
+      },
+      crushed: {
+        label: '334 Crushed Red Chilli',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm crush',
+        packing: '20kg / 25kg PP',
+        fcl20: '17 MT',
+        fcl40: '25 MT',
+        leadTime: '12 - 15 Days',
+      },
+      flakes: {
+        label: '334 Chilli Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      seeds: {
+        label: '334 Extracted Chilli Seeds',
+        moisture: '< 9.5%',
+        meshOrSize: '99% Clean',
+        packing: '25kg / 50kg PP Bag',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '10 - 14 Days',
+      },
     },
-    leadTime: "14 - 20 Days",
-    harvestSeason: "February to May",
+    moq: '10 Metric Tons',
+    containerCapacity: { fcl20: '14 MT', fcl40: '24 MT' },
+    leadTime: '12 - 15 Days',
+    harvestSeason: 'January to April',
     specifications: {
-      "Shape": "Tomato-like / Wide Plump",
-      "Skin": "Thick & Wrinkled",
-      "Color ASTA": "120 - 150",
-      "Broken": "Max 3%"
+      Skin: 'Medium Wrinkled',
+      Broken: 'Max 3%',
+      Moisture: '11% - 12%',
+      Stalk: 'With or Without Stalk',
     },
-    applications: ["Mild Paprika Powder", "Pickles", "Food Coloring", "Garnishing and Salads"],
+    applications: ['Spicy Asian Dishes', 'Chilli Flakes', 'Retail Spice Packs', 'Bulk Grinding'],
     availability: true,
     featured: false,
     organic: false,
-    machineCleaned: false,
+    machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Mild Sweet Spice (15k-22k SHU) — Plump tomato-shaped chili.",
-      colorNotice: "High Red ASTA (120-150) — Used for mild paprika powder.",
-      moqNotice: "10 Metric Tons minimum shipment."
+      heatNotice: 'Medium Spicy (30k-40k SHU) — Classic Asian & Middle Eastern curry level.',
+      colorNotice: 'Standard Orange-Red (70-85 ASTA) — Reliable color for bulk commercial grinding.',
+      moqNotice: '10 Metric Tons minimum order weight.',
     },
     seo: {
-      title: "Tomato Chilli Warangal Supplier | ABHI GLOBAL EXPORTS",
-      description: "Bulk supply of round Tomato red chillies from Warangal. High ASTA color, thick skin, mild spicy sweet flavor. Enquire for details.",
-      keywords: ["tomato chilli", "warangal tomato chilli", "round plump chilli", "paprika powder spice"]
-    }
+      title: '334 Red Chilli Exporter & Supplier | Telangana & AP',
+      description:
+        'Bulk 334 dried red chillies with uniform pod length, medium pungency, and low moisture for automated processing and export.',
+      keywords: ['334 chilli', 'wholesale 334 red chilli', 'indian hot pepper', 'chilli exporters telangana'],
+    },
   },
   {
-    id: "bird-eye",
-    name: "Bird Eye Chilli",
-    slug: "bird-eye",
+    id: 'guntur',
+    name: 'Guntur Sannam',
+    slug: 'guntur-sannam',
     images: {
-      solo: "/images/products/bird-eye-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/guntur-sannam-solo.jpg',
+      bulk: '/images/products/andhra-chillies.jpg',
     },
     videos: [],
-    origin: "Mizoram / North East India Sourced",
-    heat: "Extremely High",
-    shu: "100,000 - 150,000",
-    asta: "40 - 60",
-    moisture: "< 11.5%",
-    packing: ["10kg Carton", "20kg Jute Bag"],
-    price: "Price on Request",
-    description: "Mizoram Bird Eye chilli is small in size but packs an extremely powerful punch of heat. It is a highly potent variety, famous for its distinct aroma, sharp biting pungency, and clean chemical profile. Grown naturally in the pristine hills of North-East India.",
-    moq: "3 Metric Tons",
-    containerCapacity: {
-      fcl20: "9 MT",
-      fcl40: "18 MT"
+    origin: 'Guntur District, Andhra Pradesh',
+    heat: 'High',
+    shu: '40,000 - 55,000',
+    asta: '80 - 100',
+    moisture: '< 12%',
+    packing: ['15kg PP Bag', '20kg Jute Bag', '25kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3400,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Hailing from Asia’s chilli capital, GI-tagged Guntur Sannam chillies are famous for their pungent aroma, rich red color, and tough outer skin that handles export logistics without breakage.',
+    advantages: [
+      'GI-tagged Guntur heritage profile prized for strong pungent aroma, sturdy pericarp (resists breakage during 20ft/40ft sea transit), and clean oleoresin yield.',
+      'Dual Machine-Cleaned & Hand-Picked (MC/HP) grading guarantees zero foreign matter.',
+      'High oil retention delivers bold, lingering traditional spice character.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes', 'seeds'],
+    formSpecs: {
+      whole: {
+        label: 'GI Heritage Guntur Whole Pods',
+        moisture: '< 12.0%',
+        meshOrSize: '7 to 10 cm sturdy pod',
+        packing: '15kg PP / 20kg Jute / 25kg Jute',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '10 - 14 Days',
+      },
+      stemless: {
+        label: 'Stemless Guntur Sannam',
+        moisture: '< 11.5%',
+        meshOrSize: 'Clean destemmed',
+        packing: '20kg Jute / 25kg PP',
+        fcl20: '14 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      powder: {
+        label: 'Pure Guntur Sannam Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 80 Mesh',
+        packing: '20kg Kraft / 25kg HDPE',
+        fcl20: '19 MT',
+        fcl40: '27 MT',
+        leadTime: '12 - 15 Days',
+      },
+      crushed: {
+        label: 'Crushed Guntur Chilli',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm',
+        packing: '20kg / 25kg PP',
+        fcl20: '17 MT',
+        fcl40: '25 MT',
+        leadTime: '12 - 15 Days',
+      },
+      flakes: {
+        label: 'Guntur Chilli Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '12 - 15 Days',
+      },
+      seeds: {
+        label: 'Guntur Chilli Seeds',
+        moisture: '< 9.5%',
+        meshOrSize: '99% Clean',
+        packing: '25kg / 50kg PP Bag',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '10 - 14 Days',
+      },
     },
-    leadTime: "15 - 25 Days",
-    harvestSeason: "October to January",
+    moq: '10 Metric Tons',
+    containerCapacity: { fcl20: '14 MT', fcl40: '24 MT' },
+    leadTime: '10 - 14 Days',
+    harvestSeason: 'December to April',
     specifications: {
-      "Size": "1.5 to 3 cm (Very Small)",
-      "Pungency": "100k+ SHU",
-      "Organic Cultivation": "Naturally grown, pesticide free",
-      "Stalk": "Stalkless / Stemless"
+      Pungency: 'High (40k - 55k SHU)',
+      'Color Value': '80 - 100 ASTA',
+      Stalk: 'With or Without Stalk',
+      Cleaning: 'Machine Cleaned & Hand Picked (MC/HP)',
     },
-    applications: ["Extreme Hot Sauces", "Capsaicin Extracts", "Pickled Green/Red Chillies", "Thai Food Seasonings"],
+    applications: ['Hot Chili Powders', 'Masala Blends', 'Meat Marinades', 'Sriracha Base'],
+    availability: true,
+    featured: true,
+    organic: false,
+    machineCleaned: true,
+    beginnerGuides: {
+      heatNotice: 'Strong Pungency (40k-55k SHU) — Authentic Guntur spice heat.',
+      colorNotice: 'Rich Dark Red (80-100 ASTA) — Vibrant natural color value.',
+      moqNotice: '10 Metric Tons minimum order weight.',
+    },
+    seo: {
+      title: 'Authentic Guntur Sannam Chilli Exporter | ABHI GLOBAL EXPORTS',
+      description:
+        'GI-tagged Guntur Sannam dried chillies exported globally. High heat, strong pericarp, HTST steam sterilized, 20ft/40ft FCL ready.',
+      keywords: ['guntur sannam', 'guntur chilli export', 'spicy indian red chilli', 'wholesale spices Guntur'],
+    },
+  },
+  {
+    id: 'kashmiri',
+    name: 'Kashmiri Chilli',
+    slug: 'kashmiri-chilli',
+    images: {
+      solo: '/images/products/kashmiri-solo.jpg',
+      bulk: '/images/products/kashmiri-bulk.jpg',
+    },
+    videos: [],
+    origin: 'Kashmir / Northern India Sourced',
+    heat: 'Mild',
+    shu: '1,500 - 2,500',
+    asta: '160 - 240',
+    moisture: '< 11%',
+    packing: ['10kg Carton', '20kg PP Bag', '20kg Vacuum Pack'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 4950,
+    cropStatus: 'Limited Harvest Allocation',
+    description:
+      'Kashmiri Chilli is globally coveted for its intense ruby-red pigment and ultra-mild sweetness. It transforms curries, marinades, and premium spice blends with striking color without overpowering delicate palates.',
+    advantages: [
+      'Ultra-low heat paired with unmatched ruby-red 160–240 ASTA pigment—delivers vibrant restaurant-grade color and sweet smoky aroma for mild European, Middle Eastern, and North American palates.',
+      'Chilled cryogenic grinding preserves sweet fruity aromatics and prevents color oxidation.',
+      'Naturally low capsaicin makes it safe for family, baby-friendly, and gourmet European spice lines.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Premium Kashmiri Pods',
+        moisture: '< 11.0%',
+        meshOrSize: 'Grade-A deep wrinkled',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '10 MT',
+        fcl40: '20 MT',
+        leadTime: '15 - 20 Days',
+      },
+      stemless: {
+        label: 'Stalkless Kashmiri Pods',
+        moisture: '< 10.5%',
+        meshOrSize: 'Hand-trimmed stemless',
+        packing: '10kg Carton / 20kg Vacuum',
+        fcl20: '10 MT',
+        fcl40: '20 MT',
+        leadTime: '15 - 20 Days',
+      },
+      powder: {
+        label: 'Cryo-Ground Kashmiri Powder',
+        moisture: '< 9.5%',
+        meshOrSize: '60 - 80 Mesh Fine',
+        packing: '10kg / 20kg Foil-Lined Bag',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '14 - 20 Days',
+      },
+      crushed: {
+        label: 'Mild Ruby Crushed Chilli',
+        moisture: '< 10.0%',
+        meshOrSize: '2 - 4 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '14 MT',
+        fcl40: '22 MT',
+        leadTime: '15 - 20 Days',
+      },
+      flakes: {
+        label: 'Sweet Ruby Garnish Flakes',
+        moisture: '< 10.0%',
+        meshOrSize: '3 - 5 mm',
+        packing: '10kg Carton Box',
+        fcl20: '13 MT',
+        fcl40: '21 MT',
+        leadTime: '15 - 20 Days',
+      },
+    },
+    moq: '5 Metric Tons',
+    containerCapacity: { fcl20: '10 MT', fcl40: '20 MT' },
+    leadTime: '15 - 20 Days',
+    harvestSeason: 'September to December',
+    specifications: {
+      'Color Value': '160 - 240 ASTA (Very High)',
+      Pungency: 'Very Low (1.5k - 2.5k SHU)',
+      Stalk: 'Stemless / Stalkless preferred',
+      Grade: 'A-Grade Premium',
+    },
+    applications: ['Tandoori Dishes', 'Butter Chicken', 'Premium Color Powders', 'Garnish Oils'],
     availability: true,
     featured: true,
     organic: true,
     machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Extreme Biting Heat (100k-150k SHU) — Highest heat rating among Indian cultivated chillies.",
-      colorNotice: "Light Red (40-60 ASTA).",
-      moqNotice: "3 Metric Tons lower minimum limit due to high rarity."
+      heatNotice: 'Extremely Mild (1.5k-2.5k SHU) — Almost zero burn, focused on vibrant color and sweet aroma.',
+      colorNotice: 'Ultra Deep Crimson (160-240 ASTA) — Top-tier natural red color rating worldwide.',
+      moqNotice: '5 Metric Tons lower minimum order limit.',
     },
     seo: {
-      title: "Organic Bird Eye Chilli (Mizoram) | ABHI GLOBAL EXPORTS",
-      description: "Import small, high-heat organic Bird's Eye chillies from Mizoram, India. Pure capsaicin potency, intense heat, chemical-free. Direct sourcing.",
-      keywords: ["bird eye chilli india", "mizoram bird eye chilli", "extremely hot small chilli", "organic bird eye"]
-    }
+      title: 'Kashmiri Red Chilli Exporter India | 160-240 ASTA Mild',
+      description:
+        'Buy bulk Kashmiri dried chillies & cryo-ground powder. 160-240 ASTA ruby red color, ultra-mild 1.5k-2.5k SHU, organic sourced.',
+      keywords: ['kashmiri chilli wholesale', 'mild red chilli', 'natural food coloring', 'kashmiri chilli exporter'],
+    },
   },
   {
-    id: "wrinkle-chilli",
-    name: "Wrinkle Chilli (S12)",
-    slug: "wrinkle-chilli",
+    id: 'mundu',
+    name: 'Mundu Chilli',
+    slug: 'mundu-chilli',
     images: {
-      solo: "/images/products/byadgi-solo.jpg",
-      bulk: "/images/products/bulk-warehouse.jpg"
+      solo: '/images/products/mundu-solo.jpg',
+      bulk: '/images/products/bulk-warehouse.jpg',
     },
     videos: [],
-    origin: "Karnataka / Andhra Pradesh",
-    heat: "Mild",
-    shu: "15,000 - 25,000",
-    asta: "130 - 160",
-    moisture: "< 12%",
-    packing: ["15kg PP Bag", "25kg Jute Bag"],
-    price: "Price on Request",
-    description: "Wrinkle Chilli (S12) is prized for its high color retention and deeply wrinkled skin, giving it a premium aesthetic. It provides a sweet, mild spice profile that makes it highly popular for exporting to European markets for food preparation.",
-    moq: "8 Metric Tons",
-    containerCapacity: {
-      fcl20: "12 MT",
-      fcl40: "22 MT"
+    origin: 'Ramnad, Tamil Nadu',
+    heat: 'Mild',
+    shu: '10,000 - 15,000',
+    asta: '60 - 80',
+    moisture: '< 12%',
+    packing: ['15kg PP Bag', '25kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3900,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Mundu (Ramnad Round) is an iconic spherical chilli with a thick, glossy skin and a warm, nutty-smoky flavor profile. It is indispensable in authentic South Indian, Sri Lankan, and gourmet tempering recipes.',
+    advantages: [
+      'Distinct round cherry-like shape with thick oil-rich skin; delivers mellow, nutty, slightly tangy flavor favored by specialty food brands, ethnic grocers, and whole-pod tempering blends.',
+      'Thick glossy pericarp resists cracking in retail jars and consumer export pouches.',
+      'Aromatic mild spice makes it versatile for dry roasting without bitter charring.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Round Ramnad Pods',
+        moisture: '< 12.0%',
+        meshOrSize: 'Spherical 2 - 3 cm',
+        packing: '15kg PP / 25kg Jute',
+        fcl20: '11 MT',
+        fcl40: '21 MT',
+        leadTime: '12 - 18 Days',
+      },
+      stemless: {
+        label: 'Stemless Round Mundu',
+        moisture: '< 11.5%',
+        meshOrSize: 'Clean destemmed sphere',
+        packing: '15kg PP / 25kg Jute',
+        fcl20: '11 MT',
+        fcl40: '21 MT',
+        leadTime: '14 - 18 Days',
+      },
+      powder: {
+        label: 'Aromatic Mundu Chilli Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '40 - 60 Mesh',
+        packing: '20kg Kraft / 25kg HDPE',
+        fcl20: '17 MT',
+        fcl40: '25 MT',
+        leadTime: '14 - 18 Days',
+      },
+      crushed: {
+        label: 'Nutty Crushed Mundu',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm',
+        packing: '20kg PP Bag',
+        fcl20: '15 MT',
+        fcl40: '23 MT',
+        leadTime: '14 - 18 Days',
+      },
     },
-    leadTime: "12 - 16 Days",
-    harvestSeason: "January to April",
+    moq: '8 Metric Tons',
+    containerCapacity: { fcl20: '11 MT', fcl40: '21 MT' },
+    leadTime: '12 - 18 Days',
+    harvestSeason: 'March to June',
     specifications: {
-      "Skin": "Deeply Wrinkled",
-      "Color ASTA": "130 - 160",
-      "Stalk": "With Stalk",
-      "Yellow Damage": "Max 1.5%"
+      Shape: 'Spherical / Round',
+      Flavor: 'Smoky & Fruity',
+      Skin: 'Thick & Shiny',
+      Stalk: 'Short Stalk',
     },
-    applications: ["European Food Seasoning", "Spice Mix Grinding", "Whole Table Garnish", "Mild Curry Base"],
+    applications: ['South Indian Curries', 'Sambhar Powder', 'Whole Roast Tempering', 'Gourmet Chutneys'],
     availability: true,
     featured: false,
     organic: false,
     machineCleaned: true,
     beginnerGuides: {
-      heatNotice: "Mild Pungency (15k-25k SHU) — Smooth taste profile.",
-      colorNotice: "High ASTA Red (130-160) — Popular across European food spice manufacturers.",
-      moqNotice: "8 Metric Tons minimum order weight."
+      heatNotice: 'Mild Smoky Spice (10k-15k SHU) — Round cherry-like pod with nutty aroma.',
+      colorNotice: 'Shiny Cherry Red (60-80 ASTA).',
+      moqNotice: '8 Metric Tons minimum order.',
     },
     seo: {
-      title: "Wrinkle Chilli S12 Exporter India | ABHI GLOBAL EXPORTS",
-      description: "Source premium S12 wrinkled red chillies. Mild pungency, high ASTA value, excellent color retention. Request wholesale pricing.",
-      keywords: ["wrinkle chilli s12", "s12 red chilli", "premium wrinkled chilli", "export spice india"]
-    }
-  }
+      title: 'Round Mundu (Ramnad) Chilli Exporter | ABHI GLOBAL EXPORTS',
+      description:
+        'Authentic spherical Mundu red chillies from Ramnad, Tamil Nadu. Nutty-smoky flavor, glossy thick skin, machine cleaned for retail & wholesale.',
+      keywords: ['mundu chilli', 'ramnad round chilli', 'round red chilli', 'smoky flavour chilli'],
+    },
+  },
+  {
+    id: 'tomato-chilli',
+    name: 'Tomato Chilli (Warangal)',
+    slug: 'tomato-chilli',
+    images: {
+      solo: '/images/products/tomato-chilli-solo.jpg',
+      bulk: '/images/products/drying-guntur-yard.jpg',
+    },
+    videos: [],
+    origin: 'Warangal, Telangana',
+    heat: 'Mild',
+    shu: '15,000 - 22,000',
+    asta: '120 - 150',
+    moisture: '< 12%',
+    packing: ['20kg Jute Bag', '25kg PP Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3600,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Grown directly in our home region of Warangal, Telangana, Tomato Chilli features plump, tomato-shaped pods with thick meaty walls, rich 120–150 ASTA color, and a sweet mild paprika-like profile.',
+    advantages: [
+      'Broad, fleshy pods with high pulp yield and rich 120–150 ASTA color; produces superior powder recovery rate per MT with naturally sweet-earthy undertones.',
+      'Direct Telangana farm procurement near our Kothagudem/Warangal sourcing corridor minimizes middleman costs.',
+      'Ideal domestic Indian substitute for sweet Spanish or Hungarian paprika powder.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Plump Tomato Pods',
+        moisture: '< 12.0%',
+        meshOrSize: 'Wide plump pod (4 - 6 cm)',
+        packing: '20kg Jute / 25kg PP',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '14 - 20 Days',
+      },
+      stemless: {
+        label: 'Stemless Warangal Tomato Chilli',
+        moisture: '< 11.5%',
+        meshOrSize: 'Clean destemmed fleshy pods',
+        packing: '20kg Jute / 25kg PP',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '14 - 20 Days',
+      },
+      powder: {
+        label: 'Sweet Paprika-Style Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '60 - 80 Mesh',
+        packing: '20kg Kraft / 25kg HDPE',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '14 - 20 Days',
+      },
+      crushed: {
+        label: 'Fleshy Crushed Paprika Cut',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm',
+        packing: '20kg PP Bag',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '14 - 20 Days',
+      },
+      flakes: {
+        label: 'High-Pulp Red Flakes',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm low seed',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '15 MT',
+        fcl40: '23 MT',
+        leadTime: '14 - 20 Days',
+      },
+    },
+    moq: '10 Metric Tons',
+    containerCapacity: { fcl20: '12 MT', fcl40: '22 MT' },
+    leadTime: '14 - 20 Days',
+    harvestSeason: 'February to May',
+    specifications: {
+      Shape: 'Tomato-like / Wide Plump',
+      Skin: 'Thick & Fleshy',
+      'Color ASTA': '120 - 150',
+      Broken: 'Max 3%',
+    },
+    applications: ['Mild Paprika Powder', 'Pickles', 'Natural Coloring', 'Salads & Garnishes'],
+    availability: true,
+    featured: false,
+    organic: false,
+    machineCleaned: true,
+    beginnerGuides: {
+      heatNotice: 'Mild Sweet Spice (15k-22k SHU) — Plump tomato-shaped chilli with low heat.',
+      colorNotice: 'High Red ASTA (120-150) — Produces vibrant sweet paprika powder.',
+      moqNotice: '10 Metric Tons minimum shipment.',
+    },
+    seo: {
+      title: 'Warangal Tomato Chilli Exporter | Sweet Paprika Grade',
+      description:
+        'Bulk Warangal Tomato red chillies sourced direct from Telangana. High pulp yield, 120-150 ASTA color, mild 15k-22k SHU.',
+      keywords: ['tomato chilli', 'warangal tomato chilli', 'round plump chilli', 'indian paprika spice'],
+    },
+  },
+  {
+    id: 'bird-eye',
+    name: 'Bird Eye Chilli',
+    slug: 'bird-eye',
+    images: {
+      solo: '/images/products/bird-eye-real.jpg',
+      bulk: '/images/products/farm-cultivation.jpg',
+    },
+    videos: [],
+    origin: 'Mizoram / North East India Sourced',
+    heat: 'Extremely High',
+    shu: '100,000 - 150,000',
+    asta: '40 - 60',
+    moisture: '< 11.5%',
+    packing: ['10kg Carton', '20kg Jute Bag', '20kg Vacuum Pack'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 6400,
+    cropStatus: 'Organic Hill Lot Available',
+    description:
+      'Grown naturally in the pristine hills of Northeast India (Mizoram), Bird Eye Chilli is compact yet delivers intense 100k–150k SHU pungency with a clean, chemical-free cultivation profile.',
+    advantages: [
+      'Extreme natural heat (up to 150k SHU) in compact wild-grown pods from Northeast India; ideal for fiery peri-peri/African/Southeast Asian sauces and ultra-concentrated capsaicin extraction.',
+      'Lower 3 MT minimum order quantity accommodates specialty craft hot-sauce makers and extract labs.',
+      'Naturally chemical-free hill cultivation helps pass strict pesticide MRL checks.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes', 'seeds'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Wild-Grown Pods',
+        moisture: '< 11.5%',
+        meshOrSize: '1.5 to 3 cm small pod',
+        packing: '10kg Carton / 20kg Jute',
+        fcl20: '9 MT',
+        fcl40: '18 MT',
+        leadTime: '15 - 25 Days',
+      },
+      stemless: {
+        label: 'Stalkless Bird Eye Pods',
+        moisture: '< 11.0%',
+        meshOrSize: 'Clean stalkless',
+        packing: '10kg Carton / 20kg Vacuum',
+        fcl20: '9 MT',
+        fcl40: '18 MT',
+        leadTime: '15 - 25 Days',
+      },
+      powder: {
+        label: 'Ultra-Hot Bird Eye Powder',
+        moisture: '< 9.5%',
+        meshOrSize: '60 - 80 Mesh',
+        packing: '10kg Carton / 20kg HDPE',
+        fcl20: '14 MT',
+        fcl40: '22 MT',
+        leadTime: '15 - 25 Days',
+      },
+      crushed: {
+        label: 'Extreme-Heat Crushed Bird Eye',
+        moisture: '< 10.0%',
+        meshOrSize: '1.5 - 3 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '13 MT',
+        fcl40: '21 MT',
+        leadTime: '15 - 25 Days',
+      },
+      flakes: {
+        label: 'Fiery Bird Eye Flakes',
+        moisture: '< 10.0%',
+        meshOrSize: '2 - 4 mm',
+        packing: '10kg Carton Box',
+        fcl20: '12 MT',
+        fcl40: '20 MT',
+        leadTime: '15 - 25 Days',
+      },
+      seeds: {
+        label: 'High-Capsaicin Bird Eye Seeds',
+        moisture: '< 9.0%',
+        meshOrSize: '99% Clean',
+        packing: '20kg / 25kg PP',
+        fcl20: '15 MT',
+        fcl40: '23 MT',
+        leadTime: '15 - 22 Days',
+      },
+    },
+    moq: '3 Metric Tons',
+    containerCapacity: { fcl20: '9 MT', fcl40: '18 MT' },
+    leadTime: '15 - 25 Days',
+    harvestSeason: 'October to January',
+    specifications: {
+      Size: '1.5 to 3 cm (Very Small)',
+      Pungency: '100,000 - 150,000 SHU',
+      'Organic Cultivation': 'Naturally grown, pesticide free',
+      Stalk: 'Stalkless / Stemless',
+    },
+    applications: ['Extreme Hot Sauces', 'Capsaicin Extracts', 'Peri-Peri Sauces', 'Thai & SE Asian Seasonings'],
+    availability: true,
+    featured: true,
+    organic: true,
+    machineCleaned: true,
+    beginnerGuides: {
+      heatNotice: 'Extreme Biting Heat (100k-150k SHU) — Highest heat rating among Indian cultivated chillies.',
+      colorNotice: 'Light Red (40-60 ASTA).',
+      moqNotice: '3 Metric Tons lower minimum limit due to wild hill origin.',
+    },
+    seo: {
+      title: 'Organic Bird Eye Chilli Exporter (Mizoram) | 100k-150k SHU',
+      description:
+        'Import ultra-hot organic Bird Eye chillies from Mizoram, India. 100k-150k SHU pure capsaicin potency, 3 MT low MOQ, stemless & powder ready.',
+      keywords: ['bird eye chilli india', 'mizoram bird eye chilli', 'extremely hot small chilli', 'organic bird eye'],
+    },
+  },
+  {
+    id: 'wrinkle-chilli',
+    name: 'Wrinkle Chilli (S12)',
+    slug: 'wrinkle-chilli',
+    images: {
+      solo: '/images/products/wrinkle-chilli-solo.jpg',
+      bulk: '/images/products/guntur-chilli-market.jpg',
+    },
+    videos: [],
+    origin: 'Karnataka / Andhra Pradesh',
+    heat: 'Mild',
+    shu: '15,000 - 25,000',
+    asta: '130 - 160',
+    moisture: '< 12%',
+    packing: ['15kg PP Bag', '25kg Jute Bag'],
+    price: 'Price on Request',
+    defaultSpotUsdMt: 3750,
+    cropStatus: 'In Stock (2026 Fresh Crop)',
+    description:
+      'Wrinkle Chilli (S12) features deeply corrugated, oil-rich skin and 130–160 ASTA natural color retention. It offers a sweet, mild heat profile widely favored by European and Middle Eastern spice manufacturers.',
+    advantages: [
+      'Deeply wrinkled pericarp locks in high essential oil and oleoresin color while keeping pungency mild-to-medium—an economical high-ASTA alternative to Byadgi for industrial spice grinders.',
+      'Excellent shelf color stability (Max 1.5% yellow damage) keeps ground powders vivid longer.',
+      'Steam-sterilized and metal-detected to meet strict EU aflatoxin and microbial thresholds.',
+    ],
+    availableForms: ['whole', 'stemless', 'powder', 'crushed', 'flakes'],
+    formSpecs: {
+      whole: {
+        label: 'Whole Wrinkled S12 Pods',
+        moisture: '< 12.0%',
+        meshOrSize: '9 to 13 cm deeply wrinkled',
+        packing: '15kg PP / 25kg Jute',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '12 - 16 Days',
+      },
+      stemless: {
+        label: 'Stemless S12 Pods',
+        moisture: '< 11.5%',
+        meshOrSize: 'Destemmed < 1% stalk',
+        packing: '20kg Vacuum / 25kg Jute',
+        fcl20: '12 MT',
+        fcl40: '22 MT',
+        leadTime: '14 - 18 Days',
+      },
+      powder: {
+        label: 'High-Color S12 Powder',
+        moisture: '< 10.0%',
+        meshOrSize: '60 - 80 Mesh',
+        packing: '20kg Kraft / 25kg HDPE',
+        fcl20: '18 MT',
+        fcl40: '26 MT',
+        leadTime: '14 - 18 Days',
+      },
+      crushed: {
+        label: 'Crushed Wrinkle S12',
+        moisture: '< 10.5%',
+        meshOrSize: '2 - 4 mm',
+        packing: '20kg PP Bag',
+        fcl20: '16 MT',
+        fcl40: '24 MT',
+        leadTime: '14 - 18 Days',
+      },
+      flakes: {
+        label: 'Mild Color Flakes S12',
+        moisture: '< 10.5%',
+        meshOrSize: '3 - 5 mm',
+        packing: '10kg Carton / 20kg PP',
+        fcl20: '15 MT',
+        fcl40: '23 MT',
+        leadTime: '14 - 18 Days',
+      },
+    },
+    moq: '8 Metric Tons',
+    containerCapacity: { fcl20: '12 MT', fcl40: '22 MT' },
+    leadTime: '12 - 16 Days',
+    harvestSeason: 'January to April',
+    specifications: {
+      Skin: 'Deeply Wrinkled',
+      'Color ASTA': '130 - 160',
+      Stalk: 'With or Without Stalk',
+      'Yellow Damage': 'Max 1.5%',
+    },
+    applications: ['European Food Seasoning', 'Spice Mix Grinding', 'Whole Table Garnish', 'Mild Curry Base'],
+    availability: true,
+    featured: false,
+    organic: false,
+    machineCleaned: true,
+    beginnerGuides: {
+      heatNotice: 'Mild Pungency (15k-25k SHU) — Smooth flavor without harsh heat.',
+      colorNotice: 'High ASTA Red (130-160) — Economical high-color alternative to Byadgi.',
+      moqNotice: '8 Metric Tons minimum order weight.',
+    },
+    seo: {
+      title: 'Wrinkle Chilli S12 Exporter India | 130-160 ASTA Mild',
+      description:
+        'Bulk S12 wrinkled red chillies with 130-160 ASTA color value and mild pungency. Steam sterilized for EU/US food processors.',
+      keywords: ['wrinkle chilli s12', 's12 red chilli', 'premium wrinkled chilli', 'export spice india'],
+    },
+  },
 ];
 
 export const categories = [
-  { id: "whole", name: "Whole Chillies", slug: "whole-chillies", image: "/images/categories/whole-chillies.jpg", description: "Whole sundried red chillies with or without stalks, cleaned and graded." },
-  { id: "stemless", name: "Stemless", slug: "stemless-chillies", image: "/images/categories/stemless-chillies.jpg", description: "Destemmed premium chillies, processed in-house for direct grinding." },
-  { id: "powder", name: "Chilli Powder", slug: "chilli-powder", image: "/images/categories/chilli-powder.jpg", description: "Finely ground pure red chilli powder, steam sterilized and customizable mesh sizes." },
-  { id: "crushed", name: "Crushed Chilli", slug: "crushed-chilli", image: "/images/categories/crushed-chilli.jpg", description: "Coarsely crushed red chillies, perfect for pizzas and global seasoning applications." },
-  { id: "flakes", name: "Chilli Flakes", slug: "chilli-flakes", image: "/images/categories/chilli-flakes.jpg", description: "Premium red chilli flakes with controlled seed ratio for aesthetic toppings." },
-  { id: "seeds", name: "Chilli Seeds", slug: "chilli-seeds", image: "/images/categories/chilli-seeds.jpg", description: "High-germination and clean red chilli seeds for agriculture and oil extraction." }
+  {
+    id: 'whole',
+    name: 'Whole Chillies',
+    slug: 'whole-chillies',
+    image: '/images/categories/whole-chillies.jpg',
+    description: 'Whole sundried red chillies with or without stalks, cleaned and Sortex graded.',
+  },
+  {
+    id: 'stemless',
+    name: 'Stemless',
+    slug: 'stemless-chillies',
+    image: '/images/categories/stemless-chillies.jpg',
+    description: 'Destemmed premium chillies processed in-house for zero-waste direct grinding.',
+  },
+  {
+    id: 'powder',
+    name: 'Chilli Powder',
+    slug: 'chilli-powder',
+    image: '/images/categories/chilli-powder.jpg',
+    description: 'Chilled-milled pure red chilli powder, HTST steam sterilized, 40–80 custom mesh.',
+  },
+  {
+    id: 'crushed',
+    name: 'Crushed Chilli',
+    slug: 'crushed-chilli',
+    image: '/images/categories/crushed-chilli.jpg',
+    description: 'Coarsely crushed red chillies for sauces, pizzas, and global foodservice.',
+  },
+  {
+    id: 'flakes',
+    name: 'Chilli Flakes',
+    slug: 'chilli-flakes',
+    image: '/images/categories/chilli-flakes.jpg',
+    description: 'Uniform red chilli flakes with controlled seed ratio and crisp natural brightness.',
+  },
+  {
+    id: 'seeds',
+    name: 'Chilli Seeds',
+    slug: 'chilli-seeds',
+    image: '/images/categories/chilli-seeds.jpg',
+    description: '99% clean sieved red chilli seeds for spice heat fortification and oil extraction.',
+  },
 ];

@@ -28,7 +28,7 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     const saved = localStorage.getItem('currency') as Currency;
     if (saved && currencyInfo[saved]) {
-      setCurrency(saved);
+      queueMicrotask(() => setCurrency(saved));
     }
   }, []);
 

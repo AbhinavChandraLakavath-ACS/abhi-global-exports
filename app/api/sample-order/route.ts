@@ -5,7 +5,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { 
       name, company, country, address, city, zipCode, email, phone, 
-      product, productId, sampleType, paymentMethod,
+      product, sampleType, paymentMethod,
       // Internal calculation values passed from widget
       baseCost, deliveryCharge, profitMarginAmount, totalChargedUSD,
       formattedTotal
@@ -159,10 +159,11 @@ export async function POST(request: Request) {
       message: 'Sample order recorded and notification emails dispatched successfully.'
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error processing sample purchase route:', error);
+    const msg = error instanceof Error ? error.message : 'Failed to submit sample purchase request.';
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to submit sample purchase request.' },
+      { success: false, error: msg },
       { status: 500 }
     );
   }

@@ -142,10 +142,11 @@ export async function POST(request: Request) {
       buyerEmail: email
     });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error processing RFQ API request:', error);
+    const msg = error instanceof Error ? error.message : 'Server error';
     return NextResponse.json(
-      { success: false, error: error?.message || 'Server error' },
+      { success: false, error: msg },
       { status: 500 }
     );
   }

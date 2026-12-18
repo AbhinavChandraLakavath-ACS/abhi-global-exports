@@ -283,7 +283,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     const saved = localStorage.getItem('language') as Language;
     if (saved && translations[saved]) {
-      setLanguage(saved);
+      queueMicrotask(() => setLanguage(saved));
     }
   }, []);
 

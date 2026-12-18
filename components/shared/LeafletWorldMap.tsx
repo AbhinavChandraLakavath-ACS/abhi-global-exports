@@ -1,10 +1,11 @@
 'use client';
 
+import Link from "next/link";
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { 
-  Globe, MapPin, Anchor, Navigation, Plane, Compass, Info, CheckCircle2, ShieldCheck, Layers, Layers2
+  Globe, MapPin, Anchor, Compass, Info
 } from 'lucide-react';
 
 export interface RouteDestination {
@@ -457,12 +458,11 @@ export default function LeafletWorldMap() {
           </div>
 
           <div className="pt-2">
-            <a 
-              href="/#rfq-section" 
+            <Link href="/#rfq-section" 
               className="w-full bg-brand-primary hover:bg-brand-secondary text-white font-extrabold py-3.5 rounded-xl text-center text-xs block shadow-lg shadow-brand-primary/20 transition-all uppercase tracking-wider"
             >
               Get Freight Rate for {selectedDest.name}
-            </a>
+            </Link>
           </div>
 
         </div>

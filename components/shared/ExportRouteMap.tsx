@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { 
-  Globe, MapPin, Anchor, Navigation, Plane, Compass, Info, CheckCircle2, ShieldCheck, ArrowRight 
+  Globe, MapPin, Anchor, Compass, Info 
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -393,12 +393,11 @@ export default function ExportRouteMap() {
           </div>
 
           <div className="pt-2">
-            <a 
-              href="/#rfq-section" 
+            <Link href="/#rfq-section" 
               className="w-full bg-brand-primary hover:bg-brand-secondary text-white font-extrabold py-3.5 rounded-xl text-center text-xs block shadow-lg shadow-brand-primary/20 transition-all uppercase tracking-wider"
             >
               Get Freight Rate for {selectedDest.name}
-            </a>
+            </Link>
           </div>
 
         </div>
