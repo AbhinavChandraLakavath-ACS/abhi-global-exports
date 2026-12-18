@@ -170,24 +170,24 @@ export default function Chatbot() {
     <>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 left-6 z-50 bg-brand-primary text-white p-3.5 rounded-full shadow-2xl hover:bg-brand-secondary hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center border border-white/15"
+        className="fixed bottom-6 left-6 z-50 liquid-glass-dark text-white p-3.5 rounded-full shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-brand-accent"
         aria-label="Toggle AI Chilli Export Concierge"
       >
         {isOpen ? (
-          <X className="h-6 w-6" />
+          <X className="h-6 w-6 text-brand-accent" />
         ) : (
           <div className="relative">
-            <Bot className="h-6 w-6" />
+            <Bot className="h-6 w-6 text-white" />
             <span className="absolute -top-1 -right-1 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-accent"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-secondary opacity-85"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-secondary border border-white/60"></span>
             </span>
           </div>
         )}
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-24 left-4 right-4 sm:right-auto sm:left-6 z-50 sm:w-[410px] bg-white dark:bg-brand-surface border border-gray-200 dark:border-white/10 shadow-2xl rounded-3xl overflow-hidden flex flex-col h-[500px]">
+        <div className="fixed bottom-24 left-4 right-4 sm:right-auto sm:left-6 z-50 sm:w-[410px] liquid-glass-dark rounded-[28px] overflow-hidden flex flex-col h-[500px] text-white">
           {/* Header */}
           <div className="bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-primary p-4 text-white flex justify-between items-center">
             <div className="flex items-center gap-3">
@@ -209,7 +209,7 @@ export default function Chatbot() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 p-4 overflow-y-auto no-scrollbar space-y-3 bg-brand-bg/50 dark:bg-brand-dark/40">
+          <div className="flex-1 p-4 overflow-y-auto no-scrollbar space-y-3 bg-black/35">
             {messages.map((msg) => (
               <div key={msg.id} className={`flex gap-2.5 items-start ${msg.sender === 'user' ? 'justify-end' : ''}`}>
                 {msg.sender === 'ai' && (
@@ -222,13 +222,13 @@ export default function Chatbot() {
                   className={`max-w-[85%] p-3.5 rounded-2xl text-xs leading-relaxed ${
                     msg.sender === 'user'
                       ? 'bg-brand-primary text-white rounded-tr-none font-medium shadow-sm'
-                      : 'bg-white dark:bg-brand-surface border border-gray-100 dark:border-white/10 text-brand-text dark:text-white rounded-tl-none shadow-sm space-y-2'
+                      : 'bg-white/10 border border-white/15 text-gray-100 rounded-tl-none shadow-sm space-y-2'
                   }`}
                 >
                   <div className="whitespace-pre-line">{msg.text}</div>
 
                   {msg.actionLink && (
-                    <div className="pt-2 border-t border-gray-100 dark:border-white/10">
+                    <div className="pt-2 border-t border-white/15">
                       <Link
                         href={msg.actionLink.url}
                         onClick={() => setIsOpen(false)}
@@ -242,7 +242,7 @@ export default function Chatbot() {
 
                   <span
                     className={`text-[9px] font-bold block text-right mt-1 ${
-                      msg.sender === 'user' ? 'text-white/70' : 'text-gray-400'
+                      msg.sender === 'user' ? 'text-white/75' : 'text-gray-400'
                     }`}
                   >
                     {msg.time}
@@ -252,8 +252,8 @@ export default function Chatbot() {
             ))}
 
             {isTyping && (
-              <div className="flex gap-2 items-center text-xs text-gray-400 italic">
-                <Bot className="h-3.5 w-3.5 text-brand-primary animate-bounce" />
+              <div className="flex gap-2 items-center text-xs text-gray-300 italic">
+                <Bot className="h-3.5 w-3.5 text-brand-accent animate-bounce" />
                 <span>Checking 2026 chilli specs...</span>
               </div>
             )}
@@ -262,12 +262,12 @@ export default function Chatbot() {
           </div>
 
           {/* Quick Chips */}
-          <div className="p-2 border-t border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-brand-surface/80 overflow-x-auto whitespace-nowrap no-scrollbar flex gap-1.5">
+          <div className="p-2 border-t border-white/10 bg-black/45 overflow-x-auto whitespace-nowrap no-scrollbar flex gap-1.5">
             {quickQuestions.map((q) => (
               <button
                 key={q}
                 onClick={() => handleSendMessage(undefined, q)}
-                className="bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 px-3 py-1 rounded-full text-[10px] font-bold text-brand-text/80 dark:text-white/80 hover:border-brand-primary hover:text-brand-primary transition-all shrink-0"
+                className="bg-white/10 border border-white/15 px-3 py-1 rounded-full text-[10px] font-bold text-gray-100 hover:border-brand-accent hover:text-brand-accent transition-all shrink-0"
               >
                 {q}
               </button>
@@ -275,13 +275,13 @@ export default function Chatbot() {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSendMessage} className="p-3 border-t border-gray-100 dark:border-white/10 flex gap-2 bg-white dark:bg-brand-surface">
+          <form onSubmit={handleSendMessage} className="p-3 border-t border-white/10 flex gap-2 bg-black/50">
             <input
               type="text"
               placeholder="Ask about Teja S17, Byadgi, samples, FOB/CIF..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 bg-brand-bg dark:bg-brand-dark px-3.5 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-primary text-brand-text dark:text-white"
+              className="flex-1 bg-white/10 px-3.5 py-2.5 border border-white/15 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-accent text-white placeholder-gray-400"
             />
             <button
               type="submit"

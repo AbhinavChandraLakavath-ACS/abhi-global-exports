@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import SamplePurchaseWidget from '@/components/shared/SamplePurchaseWidget';
+import Specimen3DViewer from '@/components/3d/Specimen3DViewer';
 import { type ChilliForm, type ChilliProduct } from '@/data/chillies';
 import {
   generateProductCoaPdfBytes,
@@ -11,12 +12,9 @@ import {
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
-  Flame,
   ChevronRight,
   Download,
   FileText,
-  Image as ImageIcon,
-  Package,
   HelpCircle,
   FlaskConical,
   CheckCircle2,
@@ -85,76 +83,21 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
         <span className="text-brand-text dark:text-white">{product.name}</span>
       </nav>
 
-      {/* Core Intro Card */}
+      {/* Core Intro: 3D Specimen Viewer + Soft Surface Spec Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-        {/* Visuals Column */}
-        <div className="lg:col-span-5 bg-white dark:bg-brand-surface border border-gray-200/80 dark:border-white/10 p-6 rounded-2xl shadow-sm flex flex-col justify-between items-center text-center">
-          <div className="w-full flex justify-between items-center mb-4">
-            <span className="bg-brand-primary/10 text-brand-primary dark:text-brand-accent text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
-              <Flame className="h-3 w-3 fill-brand-primary" /> {product.heat} Heat
-            </span>
-            <span className="text-xs text-brand-text/55 dark:text-gray-400 font-bold uppercase tracking-widest">
-              Origin: {product.origin.split(',')[0]}
-            </span>
-          </div>
-
-          <div className="w-full relative h-72 rounded-2xl overflow-hidden mb-4 bg-gray-100 dark:bg-brand-dark border border-gray-200/60 dark:border-white/10 flex items-center justify-center group">
-            <img
-              src={selectedView === 'solo' ? product.images.solo : product.images.bulk}
-              alt={`${product.name} ${selectedView} photography`}
-              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
-            />
-            <div className="absolute top-3 left-3 bg-brand-dark/90 backdrop-blur-md text-white text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-white/10 uppercase tracking-wider">
-              {selectedView === 'solo' ? 'Variety Pod View' : 'Bulk Harvest / Yard View'}
-            </div>
-          </div>
-
-          <div className="w-full grid grid-cols-2 gap-2 p-1.5 bg-brand-bg dark:bg-brand-dark/60 rounded-xl border border-gray-200/60 dark:border-white/10 mb-5">
-            <button
-              onClick={() => setSelectedView('solo')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                selectedView === 'solo'
-                  ? 'bg-brand-primary text-white shadow-md'
-                  : 'text-brand-text/70 dark:text-gray-300 hover:text-brand-primary'
-              }`}
-            >
-              <ImageIcon className="h-3.5 w-3.5" /> Variety Photo
-            </button>
-            <button
-              onClick={() => setSelectedView('bulk')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
-                selectedView === 'bulk'
-                  ? 'bg-brand-primary text-white shadow-md'
-                  : 'text-brand-text/70 dark:text-gray-300 hover:text-brand-primary'
-              }`}
-            >
-              <Package className="h-3.5 w-3.5" /> Bulk / Yard Photo
-            </button>
-          </div>
-
-          <div className="w-full space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-black display-tight text-brand-text dark:text-white">
-              {product.name}
-            </h1>
-            <p className="text-xs text-brand-text/60 dark:text-gray-400 uppercase tracking-widest font-extrabold tabular-nums">
-              SHU: {product.shu} | ASTA: {product.asta}
-            </p>
-            <div className="flex flex-wrap gap-2 justify-center py-1">
-              <span className="bg-gray-100 dark:bg-brand-dark text-brand-text/75 dark:text-gray-300 text-[10px] font-bold px-2.5 py-0.5 rounded border border-gray-200/60 dark:border-white/10">
-                {product.organic ? 'Organic Certified' : 'Conventional Sourced'}
-              </span>
-              <span className="bg-gray-100 dark:bg-brand-dark text-brand-text/75 dark:text-gray-300 text-[10px] font-bold px-2.5 py-0.5 rounded border border-gray-200/60 dark:border-white/10">
-                {product.machineCleaned ? 'Buhler Sortex Cleaned' : 'Hand Sorted'}
-              </span>
-              <span className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2.5 py-0.5 rounded border border-emerald-500/20">
-                {product.cropStatus}
-              </span>
-            </div>
-          </div>
+        <div className="lg:col-span-5">
+          <Specimen3DViewer
+            product={product}
+            selectedView={selectedView}
+            onSelectView={setSelectedView}
+            activeFormLabel={FORM_LABELS[activeForm]}
+            activeMoisture={activeFormSpec?.moisture || product.moisture}
+            activeFcl20={activeFormSpec?.fcl20 || product.containerCapacity.fcl20}
+          />
         </div>
 
-        {/* Right Details Column */}
-        <div className="lg:col-span-7 bg-white dark:bg-brand-surface border border-gray-200/80 dark:border-white/10 p-6 rounded-2xl shadow-sm flex flex-col justify-between space-y-5">
+        {/* Right Soft Surface Spec Card */}
+        <div className="lg:col-span-7 soft-card p-6 sm:p-7 flex flex-col justify-between space-y-5">
           <div className="space-y-5">
             <div>
               <h2 className="text-xs font-black text-brand-primary dark:text-brand-accent uppercase tracking-widest mb-1">
@@ -163,11 +106,11 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
               <p className="text-sm text-brand-text/80 dark:text-gray-200 leading-relaxed">{product.description}</p>
             </div>
 
-            {/* Apple-Style LayoutId Form Morph Selector */}
-            <div className="bg-brand-bg/70 dark:bg-brand-dark/50 p-4 rounded-2xl border border-gray-200/80 dark:border-white/10 space-y-3">
+            {/* Liquid Glass Segmented Form Morph Control */}
+            <div className="bg-[#F5F5F7] dark:bg-brand-dark/60 p-4 rounded-[22px] border border-gray-200/80 dark:border-white/10 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black uppercase tracking-widest text-brand-primary dark:text-brand-accent">
-                  Select Processing Form (Live Spec Morph)
+                  Liquid Glass Form Selector (Live Spec Morph)
                 </span>
                 <span className="text-[10px] font-bold text-gray-500">{activeFormSpec?.label}</span>
               </div>
@@ -180,7 +123,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
                       key={formId}
                       type="button"
                       onClick={() => setActiveForm(formId)}
-                      className={`relative px-3.5 py-2 rounded-xl text-xs font-extrabold transition-colors ${
+                      className={`relative px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors ${
                         isActive ? 'text-white' : 'text-brand-text/75 dark:text-gray-300 hover:text-brand-primary'
                       }`}
                     >
@@ -188,7 +131,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
                         <motion.span
                           layoutId="form-morph-pill"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 bg-brand-primary rounded-xl shadow-md"
+                          className="absolute inset-0 bg-brand-primary rounded-full shadow-md"
                         />
                       )}
                       <span className="relative z-10">{FORM_LABELS[formId]}</span>
@@ -198,7 +141,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
               </div>
 
               {activeFormSpec && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-gray-200/60 dark:border-white/10 text-xs tabular-nums">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-gray-200/70 dark:border-white/10 text-xs tabular-nums">
                   <div>
                     <span className="text-[10px] text-gray-400 uppercase font-bold block">Mesh / Cut</span>
                     <strong className="text-brand-text dark:text-white">{activeFormSpec.meshOrSize}</strong>
@@ -221,7 +164,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
               )}
             </div>
 
-            {/* Why Buyers Choose This Variety (Key Advantages) */}
+            {/* Key Advantages */}
             <div className="bg-emerald-500/5 border border-emerald-500/25 p-4 rounded-2xl space-y-2.5">
               <h3 className="font-extrabold text-xs text-emerald-700 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="h-4 w-4" /> Why Buyers Choose {product.name} (Key Advantages)
@@ -236,8 +179,8 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
               </ul>
             </div>
 
-            {/* Beginner Guide */}
-            <div className="bg-brand-bg/50 dark:bg-brand-dark/50 p-4 rounded-xl border border-gray-200/70 dark:border-white/10 space-y-1.5">
+            {/* Quick Guide */}
+            <div className="bg-[#F5F5F7] dark:bg-brand-dark/50 p-4 rounded-2xl border border-gray-200/70 dark:border-white/10 space-y-1.5">
               <h4 className="font-extrabold text-xs text-brand-primary dark:text-brand-accent uppercase tracking-wider flex items-center gap-1.5">
                 <HelpCircle className="h-4 w-4" /> Quick Spec Summary
               </h4>
@@ -255,19 +198,18 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
             </div>
           </div>
 
-          {/* CTAs + Real PDF Downloads */}
           <div className="space-y-3 pt-2">
             <div className="flex flex-col sm:flex-row gap-3">
               <Link
                 href={`/?quote=${product.id}&form=${activeForm}#rfq-section`}
-                className="bg-brand-primary hover:bg-brand-secondary text-white font-extrabold px-6 py-3.5 rounded-xl text-center text-sm flex-1 shadow-md shadow-brand-primary/15 transition-all"
+                className="bg-brand-primary hover:bg-brand-secondary text-white font-extrabold px-6 py-3.5 rounded-full text-center text-sm flex-1 shadow-lg shadow-brand-primary/20 transition-all"
               >
                 Book / Request B2B Quote ({FORM_LABELS[activeForm]})
               </Link>
 
               <a
                 href="#sample-purchase-section"
-                className="border-2 border-brand-primary text-brand-primary dark:text-brand-accent hover:bg-brand-primary hover:text-white font-extrabold px-6 py-3.5 rounded-xl text-center text-sm flex-1 transition-all flex items-center justify-center gap-2"
+                className="border-2 border-brand-primary text-brand-primary dark:text-brand-accent hover:bg-brand-primary hover:text-white font-extrabold px-6 py-3.5 rounded-full text-center text-sm flex-1 transition-all flex items-center justify-center gap-2"
               >
                 <FlaskConical className="h-4 w-4" /> Book 1 kg Sample (Free)
               </a>
@@ -278,7 +220,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
                 type="button"
                 onClick={handleDownloadSpec}
                 disabled={downloadingPdf === 'spec'}
-                className="flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 dark:bg-brand-dark dark:hover:bg-white/10 text-brand-text dark:text-white text-xs font-bold p-3 rounded-xl border border-gray-200/70 dark:border-white/10 transition-colors disabled:opacity-60"
+                className="flex items-center justify-center gap-2 bg-[#F5F5F7] hover:bg-gray-200 dark:bg-brand-dark dark:hover:bg-white/10 text-brand-text dark:text-white text-xs font-bold p-3 rounded-2xl border border-gray-200/70 dark:border-white/10 transition-colors disabled:opacity-60"
               >
                 <Download className="h-4 w-4 text-brand-primary shrink-0" />
                 {downloadingPdf === 'spec' ? 'Generating PDF...' : 'Download Spec Sheet (PDF)'}
@@ -288,7 +230,7 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
                 type="button"
                 onClick={handleDownloadCoa}
                 disabled={downloadingPdf === 'coa'}
-                className="flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 dark:bg-brand-dark dark:hover:bg-white/10 text-brand-text dark:text-white text-xs font-bold p-3 rounded-xl border border-gray-200/70 dark:border-white/10 transition-colors disabled:opacity-60"
+                className="flex items-center justify-center gap-2 bg-[#F5F5F7] hover:bg-gray-200 dark:bg-brand-dark dark:hover:bg-white/10 text-brand-text dark:text-white text-xs font-bold p-3 rounded-2xl border border-gray-200/70 dark:border-white/10 transition-colors disabled:opacity-60"
               >
                 <FileText className="h-4 w-4 text-brand-primary shrink-0" />
                 {downloadingPdf === 'coa' ? 'Generating PDF...' : 'Download Lab COA (PDF)'}
@@ -299,8 +241,8 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
       </div>
 
       {/* Specifications Tabs */}
-      <div className="bg-white dark:bg-brand-surface border border-gray-200/80 dark:border-white/10 rounded-2xl shadow-sm overflow-hidden mb-6">
-        <div className="flex border-b border-gray-100 dark:border-white/10 bg-brand-bg/30 overflow-x-auto whitespace-nowrap no-scrollbar">
+      <div className="soft-card overflow-hidden mb-6">
+        <div className="flex border-b border-gray-100 dark:border-white/10 bg-[#F5F5F7]/70 dark:bg-brand-dark/50 overflow-x-auto whitespace-nowrap no-scrollbar">
           {[
             { id: 'specs', label: 'Technical Specifications' },
             { id: 'applications', label: 'Applications & Culinary Uses' },
@@ -379,7 +321,6 @@ export default function ProductDetailClient({ product, initialForm }: ProductDet
         </div>
       </div>
 
-      {/* Zero-Payment 1kg Sample Purchase Section */}
       <SamplePurchaseWidget product={product} />
     </div>
   );

@@ -212,7 +212,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
   return (
     <div
       id="rfq-section"
-      className="bg-white dark:bg-brand-surface p-6 sm:p-10 rounded-3xl shadow-2xl border border-gray-200/80 dark:border-white/10 max-w-3xl mx-auto scroll-mt-24"
+      className="soft-card p-6 sm:p-10 max-w-3xl mx-auto scroll-mt-28"
     >
       <div className="text-center mb-6 border-b border-gray-100 dark:border-white/10 pb-5">
         <span className="bg-brand-primary/10 text-brand-primary dark:text-brand-accent text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-2">
@@ -286,7 +286,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-brand-bg dark:bg-brand-dark/60 pl-9 pr-3 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-brand-primary text-brand-text dark:text-white"
+                  className="soft-input w-full pl-9 pr-3 py-2.5 rounded-xl text-brand-text dark:text-white"
                   placeholder="Your Full Name"
                   required
                 />
@@ -302,7 +302,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full bg-brand-bg dark:bg-brand-dark/60 pl-9 pr-3 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-brand-primary text-brand-text dark:text-white"
+                  className="soft-input w-full pl-9 pr-3 py-2.5 rounded-xl text-brand-text dark:text-white"
                   placeholder="Company / Business Name"
                   required
                 />
@@ -321,7 +321,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-brand-bg dark:bg-brand-dark/60 pl-9 pr-3 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-brand-primary text-brand-text dark:text-white"
+                  className="soft-input w-full pl-9 pr-3 py-2.5 rounded-xl text-brand-text dark:text-white"
                   placeholder="buyer@company.com"
                   required
                 />
@@ -335,7 +335,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
                 <select
                   value={phoneCode}
                   onChange={(e) => setPhoneCode(e.target.value)}
-                  className="w-1/3 bg-brand-bg dark:bg-brand-dark/60 border border-gray-200 dark:border-white/10 rounded-xl px-2 py-2.5 focus:outline-none text-brand-text dark:text-white font-bold"
+                  className="soft-input w-1/3 rounded-xl px-2 py-2.5 text-brand-text dark:text-white font-bold"
                 >
                   {PHONE_CODES.map((pc) => (
                     <option key={pc.label} value={pc.code}>
@@ -349,7 +349,7 @@ export default function InquiryForm({ preselectedChilli }: { preselectedChilli?:
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-brand-bg dark:bg-brand-dark/60 pl-9 pr-3 py-2.5 border border-gray-200 dark:border-white/10 rounded-xl focus:outline-none focus:border-brand-primary text-brand-text dark:text-white"
+                    className="soft-input w-full pl-9 pr-3 py-2.5 rounded-xl text-brand-text dark:text-white"
                     placeholder="Mobile / WhatsApp"
                     required
                   />
