@@ -88,7 +88,7 @@ export default function SamplePurchaseWidget({ product }: SamplePurchaseWidgetPr
 
   return (
     <section id="sample-purchase-section" className="mt-8 mb-8 scroll-mt-28">
-      <div className="soft-card border-2 border-brand-primary/20 dark:border-brand-primary/40 p-5 sm:p-8 relative overflow-hidden">
+      <div className="bg-white dark:bg-brand-surface border-2 border-brand-primary/20 dark:border-brand-primary/40 rounded-3xl p-5 sm:p-8 shadow-xl relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-brand-primary via-brand-accent to-brand-secondary" />
 
         {/* Header */}
